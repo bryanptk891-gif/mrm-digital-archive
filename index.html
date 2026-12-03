@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#151515">
+<title>MRM Digital Archive</title>
+<meta name="description" content="Arsip digital Mitra Redam Margo.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    color: #171717;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px;
+    border-bottom: 4px solid #d62828;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #e12b2b;
+}
+
+header small {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #111, #292929);
+    color: white;
+    padding: 90px 25px;
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero small {
+    color: #ff4545;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 10vw, 65px);
+    margin: 20px 0;
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: #e12b2b;
+}
+
+.hero p {
+    color: #ccc;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 20px;
+    background: #d62828;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    width: fit-content;
+}
+
+section {
+    padding: 55px 25px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading small {
+    color: #d62828;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.heading h2 {
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+.about {
+    line-height: 1.9;
+    color: #555;
+    border-left: 4px solid #d62828;
+    padding-left: 18px;
+}
+
+.dark {
+    background: #171717;
+    color: white;
+}
+
+.card {
+    background: #252525;
+    border-left: 4px solid #d62828;
+    padding: 25px;
+    margin-top: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+.card small {
+    display: block;
+    margin-top: 20px;
+    color: #e12b2b;
+    letter-spacing: 2px;
+}
+
+footer {
+    background: #0d0d0d;
+    color: #888;
+    padding: 35px 20px;
+    text-align: center;
+    line-height: 2;
+    font-size: 12px;
+}
+
+footer strong {
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">MRM <span>ARCHIVE</span></div>
+        <small>DIGITAL DOCUMENTATION</small>
+    </div>
+    <div>🔥</div>
+</header>
+
+<main>
+
+<div class="hero">
+    <small>PERSONAL DOCUMENTATION PROJECT</small>
+    <h1>MITRA<br><span>REDAM MARGO</span></h1>
+    <p>
+        Mengabadikan perjalanan, sejarah,
+        kegiatan, armada, dan anggota
+        dalam satu arsip digital.
+    </p>
+    <a href="#tentang" class="btn">JELAJAHI ARSIP →</a>
+</div>
+
+<section id="tentang">
+    <div class="heading">
+        <small>01 / INTRODUCTION</small>
+        <h2>TENTANG MRM</h2>
+    </div>
+    <p class="about">
+        MRM Digital Archive merupakan proyek
+        dokumentasi pribadi yang berisi informasi
+        dan catatan perjalanan Mitra Redam Margo.
+        Arsip ini dibuat untuk menyimpan dokumentasi
+        organisasi dalam bentuk digital.
+    </p>
+</section>
+
+<section class="dark" id="kegiatan">
+    <div class="heading">
+        <small>02 / ACTIVITIES</small>
+        <h2>KEGIATAN</h2>
+    </div>
+    <div class="card">
+        <h3>ARSIP KEGIATAN</h3>
+        <p>Dokumentasi acara dan aktivitas MRM.</p>
+        <small>COMING SOON</small>
+    </div>
+</section>
+
+<section id="armada">
+    <div class="heading">
+        <small>03 / FLEET DATABASE</small>
+        <h2>ARMADA & UNIT</h2>
+    </div>
+    <div class="card" style="background:#e5e5e5">
+        <h3>UNIT DATABASE</h3>
+        <p>Informasi kendaraan dan unit pemadam.</p>
+        <small>COMING SOON</small>
+    </div>
+</section>
+
+<section class="dark" id="sejarah">
+    <div class="heading">
+        <small>04 / HISTORY</small>
+        <h2>SEJARAH MRM</h2>
+    </div>
+    <div class="card">
+        <h3>PERJALANAN ORGANISASI</h3>
+        <p>Catatan sejarah dan perkembangan MRM.</p>
+        <small>COMING SOON</small>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <strong>MRM DIGITAL ARCHIVE</strong>
+    <p>Personal Documentation Project</p>
+    <p>© 2026 MRM Digital Archive</p>
+    <p>Proyek dokumentasi pribadi, bukan situs resmi organisasi.</p>
+</footer>
+
+</body>
+</html>
