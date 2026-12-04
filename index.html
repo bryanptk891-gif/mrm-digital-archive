@@ -18,16 +18,39 @@
     }
 
     body {
-      background: #101010;
+      background-color: #0e0e0e;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(215, 25, 32, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(255, 165, 0, 0.05) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, #121212 0px, #121212 2px, #0b0b0b 2px, #0b0b0b 8px);
       color: #eeeeee;
       font-family: Arial, sans-serif;
       line-height: 1.6;
     }
 
+    .hazard-stripe {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #d71920,
+        #d71920 14px,
+        #f5b800 14px,
+        #f5b800 28px
+      );
+    }
+
     header {
-      background: #181818;
-      border-bottom: 3px solid #d71920;
+      background: #161616;
       padding: 16px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -38,6 +61,7 @@
       height: 55px;
       object-fit: contain;
       border-radius: 8px;
+      border: 1px solid #333;
     }
 
     header h2 {
@@ -50,15 +74,28 @@
       font-size: 11px;
     }
 
+    .emergency-badge {
+      background: #d71920;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: 1px solid #ff5e63;
+      box-shadow: 0 0 12px rgba(215, 25, 32, 0.4);
+    }
+
     .hero {
-      min-height: 420px;
+      min-height: 440px;
       padding: 90px 8%;
       display: flex;
       flex-direction: column;
       justify-content: center;
       background:
-        linear-gradient(90deg, #101010 15%, #101010dd 65%, #10101088),
-        url("IMG-20261203-WA0144.jpg") center/cover;
+        linear-gradient(90deg, #0c0c0c 18%, #0c0c0cdd 65%, #0c0c0c77),
+        url("foto-pemadaman.jpg") center/cover;
       border-bottom: 1px solid #333;
     }
 
@@ -92,12 +129,16 @@
       flex-wrap: wrap;
       gap: 22px;
       border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     nav a {
       color: #ddd;
       text-decoration: none;
       font-size: 13px;
+      font-weight: bold;
     }
 
     nav a:hover {
@@ -111,8 +152,9 @@
     .section-title {
       font-size: 27px;
       margin-bottom: 12px;
-      border-left: 4px solid #d71920;
+      border-left: 5px solid #d71920;
       padding-left: 13px;
+      text-transform: uppercase;
     }
 
     .section-desc {
@@ -121,7 +163,9 @@
     }
 
     .about {
-      background: #171717;
+      background: rgba(23, 23, 23, 0.85);
+      border-top: 1px solid #262626;
+      border-bottom: 1px solid #262626;
     }
 
     .info-grid {
@@ -132,8 +176,9 @@
     }
 
     .info-card {
-      background: #222;
+      background: #1e1e1e;
       border: 1px solid #383838;
+      border-top: 3px solid #d71920;
       border-radius: 8px;
       padding: 20px;
     }
@@ -164,9 +209,10 @@
     }
 
     .gallery-card {
-      background: #1c1c1c;
+      background: #1a1a1a;
       padding: 10px;
       border-radius: 9px;
+      border: 1px solid #2e2e2e;
     }
 
     .gallery-card p {
@@ -176,7 +222,7 @@
     }
 
     .history {
-      background: #171717;
+      background: rgba(23, 23, 23, 0.85);
     }
 
     .history-box {
@@ -189,9 +235,85 @@
       margin-bottom: 8px;
     }
 
+    /* Bagian Layanan, Aturan, & Media Sosial */
+    .contact-box {
+      background: linear-gradient(135deg, #241010, #161616);
+      border: 1px solid #d71920;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .contact-box small {
+      color: #f5b800;
+      font-weight: bold;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .contact-number {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-block;
+      margin: 6px 0;
+    }
+
+    .rules-card {
+      background: #1a1a1a;
+      border-left: 4px solid #f5b800;
+      padding: 18px 20px;
+      border-radius: 6px;
+      margin-bottom: 25px;
+    }
+
+    .rules-card h3 {
+      font-size: 17px;
+      color: #f5b800;
+      margin-bottom: 10px;
+    }
+
+    .rules-card ol {
+      margin-left: 20px;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .rules-card li {
+      margin-bottom: 6px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 15px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      color: #ffffff;
+      border: 1px solid #444;
+      background: #202020;
+      transition: 0.2s;
+    }
+
+    .social-btn:hover {
+      border-color: #d71920;
+      background: #d71920;
+    }
+
     footer {
       background: #080808;
-      border-top: 2px solid #d71920;
       padding: 28px 8%;
       color: #999;
       font-size: 12px;
@@ -221,12 +343,17 @@
 
 <body>
 
+  <div class="hazard-stripe"></div>
+
   <header>
-    <img src="IMG-20261203-WA0142.jpg" alt="Logo Mitra Redam Margo">
-    <div>
-      <h2>MRM ARCHIVE</h2>
-      <p>DIGITAL DOCUMENTATION</p>
+    <div class="brand">
+      <img src="IMG-20261203-WA0142.jpg" alt="Logo Mitra Redam Margo">
+      <div>
+        <h2>MRM ARCHIVE</h2>
+        <p>DIGITAL DOCUMENTATION</p>
+      </div>
     </div>
+    <a href="#kontak" class="emergency-badge">LAYANAN DARURAT</a>
   </header>
 
   <nav>
@@ -234,6 +361,7 @@
     <a href="#kegiatan">Kegiatan</a>
     <a href="#armada">Armada</a>
     <a href="#sejarah">Sejarah</a>
+    <a href="#kontak">Layanan & Medsos</a>
   </nav>
 
   <div class="hero">
@@ -256,7 +384,7 @@
     <div class="info-grid">
       <div class="info-card">
         <small>TANGGAL BERDIRI</small>
-        <h3>24 November 2024</h3>
+        <h3>25 November 2024</h3>
       </div>
 
       <div class="info-card">
@@ -327,7 +455,7 @@
   <section class="history" id="sejarah">
     <h2 class="section-title">SEJARAH MRM</h2>
     <div class="history-box">
-      <h3>24 November 2024</h3>
+      <h3>25 November 2024</h3>
       <p>
         Mitra Redam Margo didirikan sebagai kelompok pemadam
         kebakaran swasta. Tanggal ini menjadi awal perjalanan
@@ -335,6 +463,51 @@
       </p>
     </div>
   </section>
+
+  <section id="kontak">
+    <h2 class="section-title">LAYANAN DARURAT & MEDIA SOSIAL</h2>
+    <p class="section-desc">
+      Hubungi posko kami untuk pelaporan darurat serta ikuti perkembangan dan kegiatan terbaru kami.
+    </p>
+
+    <div class="contact-box">
+      <small>NOMOR LAYANAN POSKO MRM</small>
+      <a href="tel:+6285750151774" class="contact-number">0857-5015-1774</a>
+      <p style="color: #bbb; font-size: 13px;">Ketuk nomor di atas untuk melakukan panggilan darurat langsung.</p>
+    </div>
+
+    <div class="rules-card">
+      <h3>ATURAN SAAT MELAPORKAN KEBAKARAN:</h3>
+      <ol>
+        <li>Wajib melampirkan bukti foto atau video kondisi kejadian.</li>
+        <li>Memberikan informasi alamat lokasi yang jelas dan lengkap.</li>
+      </ol>
+    </div>
+
+    <div class="contact-box" style="border-color: #444; background: #161616;">
+      <small style="color: #aaa;">NOMOR LAYANAN DARURAT LAINNYA</small>
+      <div style="font-size: 16px; font-weight: bold; color: #fff; margin-top: 6px;">
+        PMI Kota Pontianak (Kalbar)
+      </div>
+      <a href="tel:0561734369" class="contact-number" style="font-size: 22px;">0561-734369</a>
+      <p style="color: #bbb; font-size: 13px;">Layanan darurat / UDD PMI Kalimantan Barat.</p>
+    </div>
+
+    <h3 style="font-size: 16px; color: #ddd; margin-bottom: 10px;">AKUN RESMI MITRA REDAM MARGO:</h3>
+    <div class="social-links">
+      <a href="https://www.tiktok.com/@mitraredammargo?_r=1&_t=ZS-9BwfwYVUB8v" target="_blank" class="social-btn">
+        TikTok MRM
+      </a>
+      <a href="https://www.instagram.com/mitra_redam_margo?lqvp=MWR2a2Nxd2VidnB3cg==" target="_blank" class="social-btn">
+        Instagram MRM
+      </a>
+      <a href="https://www.youtube.com/@mitraredammargo?si=jTUmWvqukKdcyFMd" target="_blank" class="social-btn">
+        YouTube MRM
+      </a>
+    </div>
+  </section>
+
+  <div class="hazard-stripe"></div>
 
   <footer>
     <strong>MRM DIGITAL ARCHIVE</strong>
