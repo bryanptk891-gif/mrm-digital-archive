@@ -194,8 +194,8 @@
       font-size: 20px;
     }
 
-    /* Kotak Profil Pimpinan */
-    .leader-box {
+    /* Kotak Daftar Anggota MRM */
+    .members-box {
       background: #161616;
       border: 1px solid #333;
       border-left: 4px solid #f5b800;
@@ -204,24 +204,26 @@
       margin-top: 30px;
     }
 
-    .leader-box small {
+    .members-box small {
       color: #f5b800;
       font-weight: bold;
       letter-spacing: 1px;
       display: block;
-      margin-bottom: 6px;
-    }
-
-    .leader-box h3 {
-      font-size: 22px;
-      color: #fff;
       margin-bottom: 12px;
     }
 
-    .leader-box p {
-      color: #ccc;
-      font-size: 14px;
-      margin-bottom: 10px;
+    .members-list {
+      list-style-type: decimal;
+      margin-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .members-list li {
+      font-size: 15px;
+      font-weight: bold;
+      padding: 6px 0;
     }
 
     .gallery {
@@ -265,6 +267,7 @@
       margin-bottom: 8px;
     }
 
+    /* Kotak Kontak & Gmap */
     .contact-box {
       background: linear-gradient(135deg, #241010, #161616);
       border: 1px solid #d71920;
@@ -290,12 +293,34 @@
       margin: 6px 0;
     }
 
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      background: #252525;
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .map-btn:hover {
+      background: #d71920;
+      border-color: #d71920;
+    }
+
     .rules-card {
       background: #1a1a1a;
       border-left: 4px solid #f5b800;
       padding: 18px 20px;
       border-radius: 6px;
-      margin-bottom: 25px;
+      margin-bottom: 30px;
     }
 
     .rules-card h3 {
@@ -313,6 +338,104 @@
     .rules-card li {
       margin-bottom: 6px;
     }
+
+    /* Grid Layanan Darurat Warna Khas Instansi */
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .agency-card {
+      border-radius: 10px;
+      padding: 18px 20px;
+      border: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .agency-card small {
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .agency-card .agency-name {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .agency-card .agency-tel {
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .agency-card p {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .card-damkar {
+      background: linear-gradient(135deg, #3b0d0e, #1c0b0b);
+      border-color: #e62229;
+      border-left: 5px solid #e62229;
+      color: #fff;
+    }
+    .card-damkar small { color: #ff6b70; }
+    .card-damkar .agency-tel { color: #ffffff; }
+
+    .card-ambulans {
+      background: linear-gradient(135deg, #0d2e1b, #0b1a12);
+      border-color: #1db954;
+      border-left: 5px solid #1db954;
+      color: #fff;
+    }
+    .card-ambulans small { color: #5ce68a; }
+    .card-ambulans .agency-tel { color: #ffffff; }
+
+    .card-basarnas {
+      background: linear-gradient(135deg, #3d1d06, #17120e);
+      border-color: #ff6b00;
+      border-left: 5px solid #ff6b00;
+      color: #fff;
+    }
+    .card-basarnas small { color: #ff994d; }
+    .card-basarnas .agency-tel { color: #ffffff; }
+
+    .card-pln {
+      background: linear-gradient(135deg, #382f06, #141824);
+      border-color: #ffd000;
+      border-left: 5px solid #ffd000;
+      color: #fff;
+    }
+    .card-pln small { color: #ffe047; }
+    .card-pln .agency-tel { color: #ffd000; }
+
+    .card-polresta {
+      background: linear-gradient(135deg, #2d3033, #191a1c);
+      border-color: #c9a227;
+      border-left: 5px solid #d4af37;
+      color: #f0f0f0;
+    }
+    .card-polresta small { color: #e5c158; }
+    .card-polresta .agency-tel { color: #ffd700; }
+
+    .card-pmi {
+      background: linear-gradient(135deg, #301215, #1c1819);
+      border-color: #d71920;
+      border-left: 5px solid #ffffff;
+      color: #fff;
+    }
+    .card-pmi small { color: #ff7a7f; }
+    .card-pmi .agency-tel { color: #ffffff; }
 
     .social-links {
       display: flex;
@@ -427,16 +550,20 @@
       </div>
     </div>
 
-    <!-- Kotak Profil Latar Belakang Pimpinan -->
-    <div class="leader-box">
-      <small>PROFIL PIMPINAN UTAMA</small>
-      <h3>Yugo (Man Yugo)</h3>
-      <p>
-        Berawal dari sebuah gagasan yang semula hanya candaan, Yugo membulatkan tekad untuk serius membangun Mitra Redam Margo (MRM) dan mengajak keluarganya bergabung. 
-      </p>
-      <p>
-        Sebelum memimpin MRM, beliau merupakan mantan anggota Relawan Pemadam Api Kemuning (RPAK). Di luar dedikasinya di dunia pemadaman, Yugo memiliki hobi <em>touring</em> dan bahkan pernah berkendara hingga ke Nusantara (Ibu Kota Nusantara yang diresmikan oleh Presiden Jokowi).
-      </p>
+    <!-- Kotak Daftar Anggota MRM dengan Warna Huruf Khas -->
+    <div class="members-box">
+      <small>DAFTAR ANGGOTA MITRA REDAM MARGO</small>
+      <ul class="members-list">
+        <li><span style="color: #d4af37;">Yugo</span></li>
+        <li><span style="color: #ff8c00;">Apri</span></li>
+        <li><span style="color: #556b2f;">Indra</span></li>
+        <li><span style="color: #b19cd9;">Fajar</span></li>
+        <li><span style="color: #c71585;">Rizky</span></li>
+        <li><span style="color: #1e90ff;">Agis</span></li>
+        <li><span style="color: #f5f5f5;">Evos</span></li>
+        <li><span style="color: #ffcc00;">Dharren</span></li>
+        <li><span style="color: #8b5a2b;">Rizky Yt</span></li>
+      </ul>
     </div>
   </section>
 
@@ -511,15 +638,20 @@
   </section>
 
   <section id="kontak">
-    <h2 class="section-title">LAYANAN DARURAT & MEDIA SOSIAL</h2>
+    <h2 class="section-title">LAYANAN DARURAT & LOKASI</h2>
     <p class="section-desc">
-      Hubungi posko kami untuk pelaporan darurat serta ikuti perkembangan dan kegiatan terbaru kami.
+      Hubungi posko kami untuk pelaporan darurat, cek lokasi posko di peta, serta simpan daftar nomor instansi penting di Pontianak.
     </p>
 
     <div class="contact-box">
       <small>NOMOR LAYANAN POSKO MRM</small>
       <a href="tel:+6285750151774" class="contact-number">0857-5015-1774</a>
-      <p style="color: #bbb; font-size: 13px;">Ketuk nomor di atas untuk melakukan panggilan darurat langsung.</p>
+      <p style="color: #bbb; font-size: 13px; margin-bottom: 12px;">Ketuk nomor di atas untuk melakukan panggilan darurat langsung ke Posko MRM.</p>
+      
+      <!-- Tombol Google Maps Posko MRM -->
+      <a href="https://maps.app.goo.gl/DB8NJrhhCXkgA5KB7?g_st=ac" target="_blank" class="map-btn">
+        📍 Buka Lokasi Posko MRM di Google Maps
+      </a>
     </div>
 
     <div class="rules-card">
@@ -530,13 +662,81 @@
       </ol>
     </div>
 
-    <div class="contact-box" style="border-color: #444; background: #161616;">
-      <small style="color: #aaa;">NOMOR LAYANAN DARURAT LAINNYA</small>
-      <div style="font-size: 16px; font-weight: bold; color: #fff; margin-top: 6px;">
-        PMI Kota Pontianak (Kalbar)
+    <h3 style="font-size: 16px; color: #ddd; margin-bottom: 14px;">NOMOR DARURAT INSTANSI (PONTIANAK):</h3>
+    <div class="emergency-grid">
+      
+      <!-- Pemadam Kebakaran (Merah) -->
+      <div class="agency-card card-damkar">
+        <div>
+          <small>FIRE & RESCUE</small>
+          <div class="agency-name">Pemadam Kebakaran</div>
+        </div>
+        <div>
+          <a href="tel:113" class="agency-tel">113</a>
+          <p>Layanan darurat pemadaman kebakaran.</p>
+        </div>
       </div>
-      <a href="tel:0561734369" class="contact-number" style="font-size: 22px;">0561-734369</a>
-      <p style="color: #bbb; font-size: 13px;">Layanan darurat / UDD PMI Kalimantan Barat.</p>
+
+      <!-- Ambulans & Gawat Darurat (Hijau) -->
+      <div class="agency-card card-ambulans">
+        <div>
+          <small>GAWAT DARURAT MEDIS</small>
+          <div class="agency-name">Ambulans / PSC 119</div>
+        </div>
+        <div>
+          <a href="tel:119" class="agency-tel">119</a>
+          <p>Layanan ambulans & darurat kesehatan.</p>
+        </div>
+      </div>
+
+      <!-- Basarnas (Oranye & Hitam) -->
+      <div class="agency-card card-basarnas">
+        <div>
+          <small>PENCARIAN & PERTOLONGAN</small>
+          <div class="agency-name">Basarnas Pontianak</div>
+        </div>
+        <div>
+          <a href="tel:115" class="agency-tel">115</a>
+          <p>Evakuasi & pertolongan darurat SAR.</p>
+        </div>
+      </div>
+
+      <!-- PLN (Kuning & Biru/Hitam) -->
+      <div class="agency-card card-pln">
+        <div>
+          <small>KELISTRIKAN & GANGGUAN</small>
+          <div class="agency-name">PLN Pontianak</div>
+        </div>
+        <div>
+          <a href="tel:123" class="agency-tel">123</a>
+          <p>Atau 0561-734120 (Pemutusan/gangguan listrik).</p>
+        </div>
+      </div>
+
+      <!-- Polresta Pontianak (Abu-abu & Kuning Emas) -->
+      <div class="agency-card card-polresta">
+        <div>
+          <small>KEAMANAN & KEPOLISIAN</small>
+          <div class="agency-name">Polresta Pontianak</div>
+        </div>
+        <div>
+          <a href="tel:110" class="agency-tel">110</a>
+          <p>Atau 0561-734900 (Panggilan darurat polisi).</p>
+        </div>
+      </div>
+
+      <!-- PMI Kalbar (Merah & Putih) -->
+      <div class="agency-card card-pmi">
+        <div>
+          <small>KEMANUSIAAN & DONOR DARAH</small>
+          <div class="agency-name">PMI Kalbar (Pontianak)</div>
+        </div>
+        <div>
+          <a href="tel:0561734369" class="agency-tel">0561-734369</a>
+          <p>Layanan darurat & UDD PMI Kalimantan Barat.</p>
+        </div>
+      </div>
+
     </div>
 
     <h3 style="font-size: 16px; color: #ddd; margin-bottom: 10px;">AKUN RESMI MITRA REDAM MARGO:</h3>
