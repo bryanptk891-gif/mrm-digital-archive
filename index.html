@@ -38,6 +38,11 @@
     .info-card { background: #1e1e1e; border: 1px solid #383838; border-top: 3px solid #d71920; border-radius: 8px; padding: 20px; }
     .info-card small { color: #ff4148; display: block; margin-bottom: 8px; font-weight: bold; }
     .info-card h3 { font-size: 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 15px; margin: 28px 0; }
+    .stat-card { background: linear-gradient(145deg,#241010,#171717); border: 1px solid #513030; border-top: 3px solid #d71920; border-radius: 9px; padding: 20px; }
+    .stat-card small { display:block; color:#ff777c; font-weight:bold; letter-spacing:1px; font-size:11px; }
+    .stat-card strong { display:block; font-size:30px; line-height:1.3; margin-top:8px; color:#fff; }
+    .stat-card span { display:block; color:#aaa; font-size:12px; margin-top:4px; }
     .members-box { background: #161616; border: 1px solid #333; border-left: 4px solid #f5b800; padding: 25px; border-radius: 8px; margin-top: 30px; }
     .members-box small { color: #f5b800; font-weight: bold; letter-spacing: 1px; display: block; margin-bottom: 12px; }
     .members-list { list-style: decimal; margin-left: 20px; display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 10px; }
@@ -52,6 +57,9 @@
     .contact-box { background: linear-gradient(135deg,#241010,#161616); border: 1px solid #d71920; border-radius: 10px; padding: 25px; margin-bottom: 25px; }
     .contact-box small { color: #f5b800; font-weight: bold; display: block; margin-bottom: 6px; }
     .contact-number { font-size: clamp(24px,5vw,34px); font-weight: bold; color: white; text-decoration: none; display: inline-block; margin: 6px 0; }
+    .map-container { width:100%; overflow:hidden; border:2px solid #d71920; border-radius:12px; margin-top:18px; background:#171717; }
+    .map-container iframe { display:block; width:100%; height:360px; border:0; }
+    .map-caption { color:#bbb; font-size:13px; margin-top:10px; }
     .map-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 14px; margin-top: 12px; background: #252525; border: 1px solid #444; color: white; border-radius: 8px; text-decoration: none; font-weight: bold; }
     .map-btn:hover { background: #d71920; }
     .rules-card { background: #1a1a1a; border-left: 4px solid #f5b800; padding: 18px 20px; border-radius: 6px; margin-bottom: 30px; }
@@ -94,6 +102,7 @@
       section { padding: 48px 7%; }
       nav { gap: 15px; }
       .music-player { bottom: 15px; right: 15px; padding: 10px 15px; font-size: 12px; }
+      .map-container iframe { height:300px; }
     }
   </style>
 </head>
@@ -114,6 +123,7 @@
   <h1>MITRA REDAM <span>MARGO</span></h1>
   <p>Arsip digital yang mendokumentasikan perjalanan, kegiatan, dan identitas Mitra Redam Margo.</p>
 </div>
+
 <section class="about" id="tentang">
   <h2 class="section-title">TENTANG MRM</h2>
   <p class="section-desc">Mitra Redam Margo merupakan kelompok pemadam kebakaran swasta. Arsip ini dibuat sebagai dokumentasi pribadi mengenai organisasi dan kegiatan yang telah dilakukan.</p>
@@ -122,6 +132,13 @@
     <div class="info-card"><small>JENIS ORGANISASI</small><h3>Pemadam Swasta</h3></div>
     <div class="info-card"><small>PIMPINAN</small><h3>Yugo (Man Yugo)</h3></div>
   </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><small>UNIT POMPA</small><strong>06</strong><span>Unit pompa terdata</span></div>
+    <div class="stat-card"><small>ANGGOTA</small><strong>09</strong><span>Anggota terdata</span></div>
+    <div class="stat-card"><small>USIA ORGANISASI</small><strong id="mrmAge">...</strong><span>Sejak 24 November 2024</span></div>
+  </div>
+
   <div class="members-box">
     <small>DAFTAR ANGGOTA MITRA REDAM MARGO</small>
     <ul class="members-list">
@@ -131,6 +148,7 @@
     </ul>
   </div>
 </section>
+
 <section id="kegiatan">
   <h2 class="section-title">DOKUMENTASI KEGIATAN</h2>
   <p class="section-desc">Beberapa dokumentasi kegiatan Mitra Redam Margo.</p>
@@ -140,12 +158,13 @@
     <div class="gallery-card"><img src="./foto-anggota.jpg" alt="Anggota MRM"><p>Kebersamaan anggota MRM di lapangan</p></div>
   </div>
 </section>
+
 <section class="about" id="armada">
   <h2 class="section-title">ARMADA & UNIT</h2>
   <p class="section-desc">Informasi jumlah dan dokumentasi armada operasional MRM.</p>
-  <div class="info-grid" style="margin-bottom:24px"><div class="info-card"><small>JUMLAH UNIT POMPA</small><h3>06 UNIT</h3></div></div>
   <div class="gallery"><div class="gallery-card"><img src="./foto-armada.jpg" alt="Armada MRM"><p>Unit kendaraan operasional Mitra Redam Margo</p></div></div>
 </section>
+
 <section class="history" id="sejarah">
   <h2 class="section-title">SEJARAH MRM</h2>
   <div class="history-box">
@@ -155,19 +174,36 @@
     <p>Mitra Redam Margo juga dahulu memanfaatkan donasi dari warga untuk membeli berbagai peralatan dan mesin pompa, hingga akhirnya mereka mampu membeli mesin sendiri secara mandiri.</p>
   </div>
 </section>
+
 <section id="kontak">
   <h2 class="section-title">LAYANAN DARURAT & LOKASI</h2>
-  <p class="section-desc">Hubungi posko kami untuk pelaporan darurat, cek lokasi posko di peta, serta simpan daftar nomor instansi penting di Pontianak.</p>
+  <p class="section-desc">Hubungi posko kami untuk pelaporan darurat, lihat lokasi posko di peta, serta simpan daftar nomor instansi penting di Pontianak.</p>
   <div class="contact-box">
     <small>NOMOR LAYANAN POSKO MRM</small>
     <a href="tel:+6285750151774" class="contact-number">0857-5015-1774</a>
     <p style="color:#bbb;font-size:13px">Ketuk nomor di atas untuk melakukan panggilan ke Posko MRM.</p>
-    <a href="https://maps.app.goo.gl/DB8NJrhhCXkgA5KB7?g_st=ac" target="_blank" rel="noopener noreferrer" class="map-btn">📍 Buka Lokasi Posko MRM di Google Maps</a>
+    <h3 style="font-size:16px;color:#ddd;margin-top:24px">📍 LOKASI POSKO MITRA REDAM MARGO</h3>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.817914617356!2d109.31417909999999!3d-0.025839099999993207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d5900565b2359%3A0x25046b831b9ce29e!2sPosko%20mitra%20redam%20margo!5e0!3m2!1sen!2sid!4v1796477952924!5m2!1sen!2sid"
+        width="100%" height="360" style="border:0;" allowfullscreen=""
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+        title="Peta Posko Mitra Redam Margo">
+      </iframe>
+    </div>
+    <p class="map-caption">Peta lokasi posko Mitra Redam Margo. Tekan tombol di bawah untuk membuka navigasi Google Maps.</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Posko%20Mitra%20Redam%20Margo" target="_blank" rel="noopener noreferrer" class="map-btn">🧭 Buka Navigasi di Google Maps</a>
   </div>
+
   <div class="rules-card">
-    <h3>ATURAN SAAT MELAPORKAN KEBAKARAN:</h3>
-    <ol><li>Wajib melampirkan bukti foto atau video kondisi kejadian.</li><li>Memberikan informasi alamat lokasi yang jelas dan lengkap.</li></ol>
+    <h3>INFORMASI SAAT MELAPORKAN KEBAKARAN:</h3>
+    <ol>
+      <li>Berikan alamat atau patokan lokasi yang jelas dan lengkap.</li>
+      <li>Jelaskan kondisi kejadian secara singkat jika aman dilakukan.</li>
+      <li>Foto atau video hanya bersifat tambahan jika sudah tersedia. Jangan mendekati lokasi berbahaya demi mengambil dokumentasi.</li>
+    </ol>
   </div>
+
   <h3 style="font-size:16px;color:#ddd;margin-bottom:14px">NOMOR DARURAT INSTANSI (PONTIANAK):</h3>
   <div class="emergency-grid">
     <div class="agency-card card-damkar"><div><small>FIRE & RESCUE</small><div class="agency-name">Pemadam Kebakaran</div></div><div><a href="tel:113" class="agency-tel">113</a><p>Layanan darurat pemadaman kebakaran.</p></div></div>
@@ -185,7 +221,6 @@
   </div>
 </section>
 
-<!-- Pemutar audio: file backsound.mp3 harus satu folder dengan index.html -->
 <audio id="bgMusic" loop preload="auto">
   <source src="./backsound.mp3" type="audio/mpeg">
   Browser kamu tidak mendukung pemutar audio.
@@ -193,7 +228,7 @@
 <button class="music-player" id="musicBtn" type="button" aria-label="Putar atau jeda musik">
   🎵 Pesawat Tempurku (Play)
 </button>
-<p id="musicStatus" role="status" aria-live="polite" style="position:fixed;right:18px;bottom:70px;z-index:998;display:none;background:#171717;border:1px solid #444;border-radius:8px;padding:8px 12px;max-width: min(85vw,360px);"></p>
+<p id="musicStatus" role="status" aria-live="polite" style="position:fixed;right:18px;bottom:70px;z-index:998;display:none;background:#171717;border:1px solid #444;border-radius:8px;padding:8px 12px;max-width:min(85vw,360px);"></p>
 
 <script>
 (() => {
@@ -205,12 +240,10 @@
     status.textContent = message;
     status.style.display = "block";
   }
-
   function showPlayButton() {
     button.textContent = "🎵 Pesawat Tempurku (Play)";
     button.setAttribute("aria-label", "Putar musik");
   }
-
   function showPauseButton() {
     button.textContent = "🎵 Pesawat Tempurku (Pause)";
     button.setAttribute("aria-label", "Jeda musik");
@@ -224,12 +257,9 @@
       audio.pause();
       return;
     }
-
     try {
       showStatus("Memuat musik...");
-      if (audio.networkState === HTMLMediaElement.NETWORK_EMPTY) {
-        audio.load();
-      }
+      if (audio.networkState === HTMLMediaElement.NETWORK_EMPTY) audio.load();
       audio.muted = false;
       audio.volume = 1;
       await audio.play();
@@ -237,7 +267,7 @@
       showStatus("Musik sedang diputar 🎵");
     } catch (error) {
       showPlayButton();
-      showStatus("Gagal memutar: " + error.name + ". Coba muat ulang halaman dan periksa volume media HP.");
+      showStatus("Gagal memutar: " + error.name + ". Periksa file backsound.mp3 dan volume media.");
       console.error("Audio playback error:", error);
     }
   });
@@ -253,13 +283,15 @@
     console.error("Audio element error:", audio.error);
   });
 })();
-</script>
 
-<div class="hazard-stripe"></div>
-<footer>
-  <strong>MRM DIGITAL ARCHIVE</strong>
-  <p>Dokumentasi Mitra Redam Margo</p>
-  <p>© 2026 MRM Digital Archive. All Rights Reserved.</p>
-</footer>
-</body>
-</html>
+// Hitung usia MRM otomatis berdasarkan tanggal berdiri.
+(() => {
+  const founded = new Date(2024, 10, 24); // Bulan 10 = November
+  const today = new Date();
+  let years = today.getFullYear() - founded.getFullYear();
+  let months = today.getMonth() - founded.getMonth();
+  let days = today.getDate() - founded.getDate();
+
+  if (days < 0) {
+    months--;
+    const daysInPreviousMonth = new Date(today.g
