@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MRM Digital Archive - Dokumentasi Mitra Redam Margo.">
+  <title>MRM Digital Archive</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0e0e0e;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(215,25,32,.08), transparent 45%),
+        repeating-linear-gradient(45deg,#121212 0px,#121212 2px,#0b0b0b 2px,#0b0b0b 8px);
+      color: #eee; font-family: Arial, sans-serif; line-height: 1.6;
+    }
+    .hazard-stripe { height: 10px; background: repeating-linear-gradient(-45deg,#d71920,#d71920 14px,#f5b800 14px,#f5b800 28px); }
+    header { background: #161616; padding: 16px 7%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    header img { width: 55px; height: 55px; object-fit: contain; border-radius: 8px; border: 1px solid #333; }
+    header h2 { font-size: 19px; letter-spacing: 1px; }
+    header p { color: #aaa; font-size: 11px; }
+    .emergency-badge { background: #d71920; color: white; padding: 8px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; text-decoration: none; }
+    .hero { min-height: 440px; padding: 90px 8%; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg,#0c0c0c 18%,#0c0c0cdd 65%,#0c0c0c77), url("./foto-pemadaman.jpg") center/cover; border-bottom: 1px solid #333; }
+    .tag { color: #ff4148; font-weight: bold; letter-spacing: 3px; font-size: 12px; }
+    .hero h1 { font-size: clamp(34px,7vw,65px); line-height: 1.1; margin: 15px 0; max-width: 700px; }
+    .hero h1 span { color: #e32229; }
+    .hero p { max-width: 550px; color: #ccc; }
+    nav { background: #1b1b1b; padding: 13px 7%; display: flex; flex-wrap: wrap; gap: 22px; border-bottom: 1px solid #333; position: sticky; top: 0; z-index: 10; }
+    nav a { color: #ddd; text-decoration: none; font-size: 13px; font-weight: bold; }
+    nav a:hover { color: #ff4148; }
+    section { padding: 65px 8%; scroll-margin-top: 60px; }
+    .section-title { font-size: 27px; margin-bottom: 12px; border-left: 5px solid #d71920; padding-left: 13px; }
+    .section-desc { color: #aaa; margin-bottom: 28px; }
+    .about,.history { background: rgba(23,23,23,.85); border-top: 1px solid #262626; border-bottom: 1px solid #262626; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 15px; margin-top: 28px; }
+    .info-card { background: #1e1e1e; border: 1px solid #383838; border-top: 3px solid #d71920; border-radius: 8px; padding: 20px; }
+    .info-card small { color: #ff4148; display: block; margin-bottom: 8px; font-weight: bold; }
+    .info-card h3 { font-size: 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 15px; margin: 28px 0; }
+    .stat-card { background: linear-gradient(145deg,#241010,#171717); border: 1px solid #513030; border-top: 3px solid #d71920; border-radius: 9px; padding: 20px; }
+    .stat-card small { display:block; color:#ff777c; font-weight:bold; letter-spacing:1px; font-size:11px; }
+    .stat-card strong { display:block; font-size:30px; line-height:1.3; margin-top:8px; color:#fff; }
+    .stat-card span { display:block; color:#aaa; font-size:12px; margin-top:4px; }
+    .members-box { background: #161616; border: 1px solid #333; border-left: 4px solid #f5b800; padding: 25px; border-radius: 8px; margin-top: 30px; }
+    .members-box small { color: #f5b800; font-weight: bold; letter-spacing: 1px; display: block; margin-bottom: 12px; }
+    .members-list { list-style: decimal; margin-left: 20px; display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 10px; }
+    .members-list li { font-size: 15px; font-weight: bold; padding: 6px 0; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 18px; }
+    .gallery img { width: 100%; height: 260px; object-fit: cover; border-radius: 8px; border: 1px solid #444; }
+    .gallery-card { background: #1a1a1a; padding: 10px; border-radius: 9px; border: 1px solid #2e2e2e; }
+    .gallery-card p { padding: 10px 3px 3px; color: #ccc; font-size: 13px; }
+    .history-box { border-left: 3px solid #d71920; padding: 5px 0 5px 20px; }
+    .history-box h3 { color: #ff4148; margin-bottom: 8px; }
+    .history-box p { margin-bottom: 12px; }
+    .contact-box { background: linear-gradient(135deg,#241010,#161616); border: 1px solid #d71920; border-radius: 10px; padding: 25px; margin-bottom: 25px; }
+    .contact-box small { color: #f5b800; font-weight: bold; display: block; margin-bottom: 6px; }
+    .contact-number { font-size: clamp(24px,5vw,34px); font-weight: bold; color: white; text-decoration: none; display: inline-block; margin: 6px 0; }
+    .map-container { width:100%; overflow:hidden; border:2px solid #d71920; border-radius:12px; margin-top:18px; background:#171717; }
+    .map-container iframe { display:block; width:100%; height:360px; border:0; }
+    .map-caption { color:#bbb; font-size:13px; margin-top:10px; }
+    .map-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 14px; margin-top: 12px; background: #252525; border: 1px solid #444; color: white; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .map-btn:hover { background: #d71920; }
+    .rules-card { background: #1a1a1a; border-left: 4px solid #f5b800; padding: 18px 20px; border-radius: 6px; margin-bottom: 30px; }
+    .rules-card h3 { color: #f5b800; margin-bottom: 10px; }
+    .rules-card ol { margin-left: 20px; color: #ccc; font-size: 14px; }
+    .emergency-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 16px; margin-bottom: 30px; }
+    .agency-card { border-radius: 10px; padding: 18px 20px; border: 1px solid #333; display: flex; flex-direction: column; justify-content: space-between; }
+    .agency-card small { font-weight: bold; display: block; margin-bottom: 4px; font-size: 11px; }
+    .agency-name { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+    .agency-tel { font-size: 24px; font-weight: bold; text-decoration: none; display: inline-block; margin-bottom: 4px; }
+    .agency-card p { font-size: 12px; opacity: .85; }
+    .card-damkar { background: linear-gradient(135deg,#3b0d0e,#1c0b0b); border-color: #e62229; border-left: 5px solid #e62229; color: white; }
+    .card-damkar small { color: #ff6b70; } .card-damkar .agency-tel { color: white; }
+    .card-ambulans { background: linear-gradient(135deg,#0d2e1b,#0b1a12); border-color: #1db954; border-left: 5px solid #1db954; color: white; }
+    .card-ambulans small { color: #5ce68a; } .card-ambulans .agency-tel { color: white; }
+    .card-basarnas { background: linear-gradient(135deg,#3d1d06,#17120e); border-color: #ff6b00; border-left: 5px solid #ff6b00; color: white; }
+    .card-basarnas small { color: #ff994d; } .card-basarnas .agency-tel { color: white; }
+    .card-pln { background: linear-gradient(135deg,#382f06,#141824); border-color: #ffd000; border-left: 5px solid #ffd000; color: white; }
+    .card-pln small { color: #ffe047; } .card-pln .agency-tel { color: #ffd000; }
+    .card-polresta { background: linear-gradient(135deg,#2d3033,#191a1c); border-color: #c9a227; border-left: 5px solid #d4af37; color: #f0f0f0; }
+    .card-polresta small { color: #e5c158; } .card-polresta .agency-tel { color: #ffd700; }
+    .card-pmi { background: linear-gradient(135deg,#301215,#1c1819); border-color: #d71920; border-left: 5px solid white; color: white; }
+    .card-pmi small { color: #ff7a7f; } .card-pmi .agency-tel { color: white; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 15px; }
+    .social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; color: white; border: 1px solid #444; background: #202020; }
+    .social-btn:hover { border-color: #d71920; background: #d71920; }
+    .music-player {
+      position: fixed; bottom: 20px; right: 20px; z-index: 999;
+      background: #d71920; border: 1px solid #ff5e63; border-radius: 50px;
+      padding: 12px 20px; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.7); cursor: pointer;
+      color: white; font-size: 13px; font-weight: bold;
+    }
+    .music-player:hover { background: #a90f15; }
+    #musicStatus { color: #aaa; font-size: 12px; margin-top: 8px; }
+    footer { background: #080808; padding: 28px 8%; color: #999; font-size: 12px; text-align: center; }
+    footer strong { color: #eee; }
+    @media (max-width:600px) {
+      .hero { min-height: 350px; padding: 65px 7%; }
+      section { padding: 48px 7%; }
+      nav { gap: 15px; }
+      .music-player { bottom: 15px; right: 15px; padding: 10px 15px; font-size: 12px; }
+      .map-container iframe { height:300px; }
+    }
+  </style>
+</head>
+<body>
+<div class="hazard-stripe"></div>
+<header>
+  <div class="brand">
+    <img src="./IMG-20261203-WA0142.jpg" alt="Logo Mitra Redam Margo">
+    <div><h2>MRM ARCHIVE</h2><p>DIGITAL DOCUMENTATION</p></div>
+  </div>
+  <a href="#kontak" class="emergency-badge">LAYANAN DARURAT</a>
+</header>
+<nav>
+  <a href="#tentang">Tentang</a><a href="#kegiatan">Kegiatan</a><a href="#armada">Armada</a><a href="#sejarah">Sejarah</a><a href="#kontak">Layanan & Medsos</a>
+</nav>
+<div class="hero">
+  <div class="tag">FIRE & RESCUE DOCUMENTATION</div>
+  <h1>MITRA REDAM <span>MARGO</span></h1>
+  <p>Arsip digital yang mendokumentasikan perjalanan, kegiatan, dan identitas Mitra Redam Margo.</p>
+</div>
+
+<section class="about" id="tentang">
+  <h2 class="section-title">TENTANG MRM</h2>
+  <p class="section-desc">Mitra Redam Margo merupakan kelompok pemadam kebakaran swasta. Arsip ini dibuat sebagai dokumentasi pribadi mengenai organisasi dan kegiatan yang telah dilakukan.</p>
+  <div class="info-grid">
+    <div class="info-card"><small>TANGGAL BERDIRI</small><h3>24 November 2024</h3></div>
+    <div class="info-card"><small>JENIS ORGANISASI</small><h3>Pemadam Swasta</h3></div>
+    <div class="info-card"><small>PIMPINAN</small><h3>Yugo (Man Yugo)</h3></div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><small>UNIT POMPA</small><strong>06</strong><span>Unit pompa terdata</span></div>
+    <div class="stat-card"><small>ANGGOTA</small><strong>09</strong><span>Anggota terdata</span></div>
+    <div class="stat-card"><small>USIA ORGANISASI</small><strong id="mrmAge">...</strong><span>Sejak 24 November 2024</span></div>
+  </div>
+
+  <div class="members-box">
+    <small>DAFTAR ANGGOTA MITRA REDAM MARGO</small>
+    <ul class="members-list">
+      <li><span style="color:#d4af37">Yugo</span></li><li><span style="color:#ff8c00">Apri</span></li><li><span style="color:#556b2f">Indra</span></li>
+      <li><span style="color:#b19cd9">Fajar</span></li><li><span style="color:#c71585">Rizky</span></li><li><span style="color:#1e90ff">Agis</span></li>
+      <li><span style="color:#f5f5f5">Evos</span></li><li><span style="color:#ffcc00">Dharren</span></li><li><span style="color:#8b5a2b">Rizky Yt</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kegiatan">
+  <h2 class="section-title">DOKUMENTASI KEGIATAN</h2>
+  <p class="section-desc">Beberapa dokumentasi kegiatan Mitra Redam Margo.</p>
+  <div class="gallery">
+    <div class="gallery-card"><img src="./IMG-20261203-WA0144.jpg" alt="Dokumentasi kegiatan MRM"><p>Dokumentasi kegiatan MRM</p></div>
+    <div class="gallery-card"><img src="./foto-pemadaman.jpg" alt="Dokumentasi pemadaman"><p>Aksi pemadaman api di lokasi kejadian</p></div>
+    <div class="gallery-card"><img src="./foto-anggota.jpg" alt="Anggota MRM"><p>Kebersamaan anggota MRM di lapangan</p></div>
+  </div>
+</section>
+
+<section class="about" id="armada">
+  <h2 class="section-title">ARMADA & UNIT</h2>
+  <p class="section-desc">Informasi jumlah dan dokumentasi armada operasional MRM.</p>
+  <div class="gallery"><div class="gallery-card"><img src="./foto-armada.jpg" alt="Armada MRM"><p>Unit kendaraan operasional Mitra Redam Margo</p></div></div>
+</section>
+
+<section class="history" id="sejarah">
+  <h2 class="section-title">SEJARAH MRM</h2>
+  <div class="history-box">
+    <h3>24 November 2024</h3>
+    <p>Mitra Redam Margo adalah badan pemadam swasta yang didirikan pada tanggal 24 November 2024. Hingga saat ini, Mitra Redam Margo telah berhasil memadamkan kurang lebih ratusan rumah warga.</p>
+    <p>Pada awal perjalanannya, Mitra Redam Margo bermula dari sekelompok relawan yang hanya memanfaatkan motor anggota sebagai unit operasional, sampai akhirnya mendapatkan bantuan berupa mobil pikap yang langsung diubah menjadi unit utama.</p>
+    <p>Mitra Redam Margo juga dahulu memanfaatkan donasi dari warga untuk membeli berbagai peralatan dan mesin pompa, hingga akhirnya mereka mampu membeli mesin sendiri secara mandiri.</p>
+  </div>
+</section>
+
+<section id="kontak">
+  <h2 class="section-title">LAYANAN DARURAT & LOKASI</h2>
+  <p class="section-desc">Hubungi posko kami untuk pelaporan darurat, lihat lokasi posko di peta, serta simpan daftar nomor instansi penting di Pontianak.</p>
+  <div class="contact-box">
+    <small>NOMOR LAYANAN POSKO MRM</small>
+    <a href="tel:+6285750151774" class="contact-number">0857-5015-1774</a>
+    <p style="color:#bbb;font-size:13px">Ketuk nomor di atas untuk melakukan panggilan ke Posko MRM.</p>
+    <h3 style="font-size:16px;color:#ddd;margin-top:24px">📍 LOKASI POSKO MITRA REDAM MARGO</h3>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.817914617356!2d109.31417909999999!3d-0.025839099999993207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d5900565b2359%3A0x25046b831b9ce29e!2sPosko%20mitra%20redam%20margo!5e0!3m2!1sen!2sid!4v1796477952924!5m2!1sen!2sid"
+        width="100%" height="360" style="border:0;" allowfullscreen=""
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+        title="Peta Posko Mitra Redam Margo">
+      </iframe>
+    </div>
+    <p class="map-caption">Peta lokasi posko Mitra Redam Margo. Tekan tombol di bawah untuk membuka navigasi Google Maps.</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Posko%20Mitra%20Redam%20Margo" target="_blank" rel="noopener noreferrer" class="map-btn">🧭 Buka Navigasi di Google Maps</a>
+  </div>
+
+  <div class="rules-card">
+    <h3>INFORMASI SAAT MELAPORKAN KEBAKARAN:</h3>
+    <ol>
+      <li>Berikan alamat atau patokan lokasi yang jelas dan lengkap.</li>
+      <li>Jelaskan kondisi kejadian secara singkat jika aman dilakukan.</li>
+      <li>Foto atau video hanya bersifat tambahan jika sudah tersedia. Jangan mendekati lokasi berbahaya demi mengambil dokumentasi.</li>
+    </ol>
+  </div>
+
+  <h3 style="font-size:16px;color:#ddd;margin-bottom:14px">NOMOR DARURAT INSTANSI (PONTIANAK):</h3>
+  <div class="emergency-grid">
+    <div class="agency-card card-damkar"><div><small>FIRE & RESCUE</small><div class="agency-name">Pemadam Kebakaran</div></div><div><a href="tel:113" class="agency-tel">113</a><p>Layanan darurat pemadaman kebakaran.</p></div></div>
+    <div class="agency-card card-ambulans"><div><small>GAWAT DARURAT MEDIS</small><div class="agency-name">Ambulans / PSC 119</div></div><div><a href="tel:119" class="agency-tel">119</a><p>Layanan ambulans & darurat kesehatan.</p></div></div>
+    <div class="agency-card card-basarnas"><div><small>PENCARIAN & PERTOLONGAN</small><div class="agency-name">Basarnas Pontianak</div></div><div><a href="tel:115" class="agency-tel">115</a><p>Evakuasi & pertolongan darurat SAR.</p></div></div>
+    <div class="agency-card card-pln"><div><small>KELISTRIKAN & GANGGUAN</small><div class="agency-name">PLN Pontianak</div></div><div><a href="tel:123" class="agency-tel">123</a><p>Atau 0561-734120 (Pemutusan/gangguan listrik).</p></div></div>
+    <div class="agency-card card-polresta"><div><small>KEAMANAN & KEPOLISIAN</small><div class="agency-name">Polresta Pontianak</div></div><div><a href="tel:110" class="agency-tel">110</a><p>Atau 0561-734900 (Panggilan darurat polisi).</p></div></div>
+    <div class="agency-card card-pmi"><div><small>KEMANUSIAAN & DONOR DARAH</small><div class="agency-name">PMI Kalbar (Pontianak)</div></div><div><a href="tel:0561734369" class="agency-tel">0561-734369</a><p>Layanan darurat & UDD PMI Kalimantan Barat.</p></div></div>
+  </div>
+  <h3 style="font-size:16px;color:#ddd;margin-bottom:10px">AKUN RESMI MITRA REDAM MARGO:</h3>
+  <div class="social-links">
+    <a href="https://www.tiktok.com/@mitraredammargo?_r=1&_t=ZS-9BwfwYVUB8v" target="_blank" rel="noopener noreferrer" class="social-btn">TikTok MRM</a>
+    <a href="https://www.instagram.com/mitra_redam_margo?lqvp=MWR2a2Nxd2VidnB3cg==" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram MRM</a>
+    <a href="https://www.youtube.com/@mitraredammargo?si=jTUmWvqukKdcyFMd" target="_blank" rel="noopener noreferrer" class="social-btn">YouTube MRM</a>
+  </div>
+</section>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="./backsound.mp3" type="audio/mpeg">
+  Browser kamu tidak mendukung pemutar audio.
+</audio>
+<button class="music-player" id="musicBtn" type="button" aria-label="Putar atau jeda musik">
+  🎵 Pesawat Tempurku (Play)
+</button>
+<p id="musicStatus" role="status" aria-live="polite" style="position:fixed;right:18px;bottom:70px;z-index:998;display:none;background:#171717;border:1px solid #444;border-radius:8px;padding:8px 12px;max-width:min(85vw,360px);"></p>
+
+<script>
+(() => {
+  const audio = document.getElementById("bgMusic");
+  const button = document.getElementById("musicBtn");
+  const status = document.getElementById("musicStatus");
+
+  function showStatus(message) {
+    status.textContent = message;
+    status.style.display = "block";
+  }
+  function showPlayButton() {
+    button.textContent = "🎵 Pesawat Tempurku (Play)";
+    button.setAttribute("aria-label", "Putar musik");
+  }
+  function showPauseButton() {
+    button.textContent = "🎵 Pesawat Tempurku (Pause)";
+    button.setAttribute("aria-label", "Jeda musik");
+  }
+
+  audio.volume = 1;
+  audio.muted = false;
+
+  button.addEventListener("click", async () => {
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    try {
+      showStatus("Memuat musik...");
+      if (audio.networkState === HTMLMediaElement.NETWORK_EMPTY) audio.load();
+      audio.muted = false;
+      audio.volume = 1;
+      await audio.play();
+      showPauseButton();
+      showStatus("Musik sedang diputar 🎵");
+    } catch (error) {
+      showPlayButton();
+      showStatus("Gagal memutar: " + error.name + ". Periksa file backsound.mp3 dan volume media.");
+      console.error("Audio playback error:", error);
+    }
+  });
+
+  audio.addEventListener("play", showPauseButton);
+  audio.addEventListener("pause", showPlayButton);
+  audio.addEventListener("playing", () => showStatus("Musik sedang diputar 🎵"));
+  audio.addEventListener("waiting", () => showStatus("Audio sedang dimuat..."));
+  audio.addEventListener("ended", showPlayButton);
+  audio.addEventListener("error", () => {
+    const code = audio.error ? audio.error.code : "tidak diketahui";
+    showStatus("File audio gagal dimuat (kode " + code + "). Pastikan nama file tepat: backsound.mp3");
+    console.error("Audio element error:", audio.error);
+  });
+})();
+
+// Hitung usia MRM otomatis berdasarkan tanggal berdiri.
+(() => {
+  const founded = new Date(2024, 10, 24); // Bulan 10 = November
+  const today = new Date();
+  let years = today.getFullYear() - founded.getFullYear();
+  let months = today.getMonth() - founded.getMonth();
+  let days = today.getDate() - founded.getDate();
+
+  if (days < 0) {
+    months--;
+    const daysInPreviousMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    days += daysInPreviousMonth;
+  }
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  const ageElement = document.getElementById("mrmAge");
+  if (ageElement) {
+    ageElement.textContent = years + " thn " + months + " bln";
+  }
+})();
+</script>
+
+<div class="hazard-stripe"></div>
+<footer>
+  <strong>MRM DIGITAL ARCHIVE</strong>
+  <p>Dokumentasi Mitra Redam Margo</p>
+  <p>© 2026 MRM Digital Archive. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
