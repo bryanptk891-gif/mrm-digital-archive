@@ -230,35 +230,39 @@
     <a href="https://www.youtube.com/@mitraredammargo?si=jTUmWvqukKdcyFMd" target="_blank" rel="noopener noreferrer" class="social-btn">YouTube MRM</a>
   </div>
 </section>
+
+<!-- Pemutar audio: file backsound.mp3 harus satu folder dengan index.html -->
 <audio id="bgMusic" loop preload="auto">
   <source src="./backsound.mp3" type="audio/mpeg">
   Browser kamu tidak mendukung pemutar audio.
 </audio>
-<button class="music-player" id="musicBtn" type="button" aria-label="Putar atau jeda musik">🎵 Pesawat Tempurku (Play)</button>
-<p id="musicStatus" role="status" aria-live="polite" style="position:fixed;right:18px;bottom:70px;z-index:998;display:none;background:#171717;border:1px solid #444;border-radius:8px;padding:8px 12px;max-width:min(85vw,360px);"></p>
+<button class="music-player" id="musicBtn" type="button" aria-label="Putar atau jeda musik">
+  🎵 Pesawat Tempurku (Play)
+</button>
+<p id="musicStatus" role="status" aria-live="polite" style="position:fixed;right:18px;bottom:70px;z-index:998;display:none;background:#171717;border:1px solid #444;border-radius:8px;padding:8px 12px;max-width: min(85vw,360px);"></p>
 
 <script>
 (() => {
-  // Animasi partikel merah ringan; otomatis menyesuaikan ukuran layar.
-  const canvas = document.getElementById("mrm-particles");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lowPower = window.innerWidth < 600;
-  let width = 0, height = 0, particles = [], animationId = null;
+  // 1. Kalkulator Usia Organisasi Otomatis
+  const establishDate = new Date("2024-11-24");
+  const now = new Date();
+  let years = now.getFullYear() - establishDate.getFullYear();
+  let months = now.getMonth() - establishDate.getMonth();
+  if (months < 0 || (months === 0 && now.getDate() < establishDate.getDate())) {
+    years--;
+  }
+  const ageElem = document.getElementById("mrmAge");
+  if (ageElem) {
+    ageElem.textContent = years >= 1 ? `${years} Tahun` : `${Math.max(1, Math.floor((now - establishDate)/(1000*60*60*24*30))) } Bulan`;
+  }
 
-  function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(lowPower ? 22 : 42, Math.floor(width / (lowPower ? 18 : 28)));
-    particles = Array.from({length: count}, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 1.7 + .5,
-      speed: Math.random() * .22 + .08,
+  // 2. Animasi Partikel Latar Belakang
+  const canvas = document.getElementById("mrm-particles");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lowPower = window.innerWidth < 600;
+    let width = 0, height = 0, particles = [], animationId = null;
+
+    function resizeCanvas() {
+      const dpr = Math.min(w
