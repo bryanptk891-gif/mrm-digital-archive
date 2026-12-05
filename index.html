@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -18,25 +19,19 @@
     }
 
     body {
-      background-color: #0e0e0e;
-      background-image: 
-        radial-gradient(circle at 20% 20%, rgba(215, 25, 32, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(255, 165, 0, 0.05) 0%, transparent 45%),
-        repeating-linear-gradient(45deg, #121212 0px, #121212 2px, #0b0b0b 2px, #0b0b0b 8px);
-      color: #eeeeee;
+      background: #0e0e0e;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(215,25,32,.08), transparent 45%),
+        repeating-linear-gradient(45deg,#121212 0px,#121212 2px,#0b0b0b 2px,#0b0b0b 8px);
+      color: #eee;
       font-family: Arial, sans-serif;
       line-height: 1.6;
     }
 
     .hazard-stripe {
       height: 10px;
-      width: 100%;
       background: repeating-linear-gradient(
-        -45deg,
-        #d71920,
-        #d71920 14px,
-        #f5b800 14px,
-        #f5b800 28px
+        -45deg,#d71920,#d71920 14px,#f5b800 14px,#f5b800 28px
       );
     }
 
@@ -76,15 +71,12 @@
 
     .emergency-badge {
       background: #d71920;
-      color: #fff;
+      color: white;
       padding: 8px 14px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: bold;
-      letter-spacing: 0.5px;
       text-decoration: none;
-      border: 1px solid #ff5e63;
-      box-shadow: 0 0 12px rgba(215, 25, 32, 0.4);
     }
 
     .hero {
@@ -94,8 +86,8 @@
       flex-direction: column;
       justify-content: center;
       background:
-        linear-gradient(90deg, #0c0c0c 18%, #0c0c0cdd 65%, #0c0c0c77),
-        url("foto-pemadaman.jpg") center/cover;
+        linear-gradient(90deg,#0c0c0c 18%,#0c0c0cdd 65%,#0c0c0c77),
+        url("./foto-pemadaman.jpg") center/cover;
       border-bottom: 1px solid #333;
     }
 
@@ -107,7 +99,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(34px, 7vw, 65px);
+      font-size: clamp(34px,7vw,65px);
       line-height: 1.1;
       margin: 15px 0;
       max-width: 700px;
@@ -147,6 +139,7 @@
 
     section {
       padding: 65px 8%;
+      scroll-margin-top: 60px;
     }
 
     .section-title {
@@ -154,7 +147,6 @@
       margin-bottom: 12px;
       border-left: 5px solid #d71920;
       padding-left: 13px;
-      text-transform: uppercase;
     }
 
     .section-desc {
@@ -162,15 +154,15 @@
       margin-bottom: 28px;
     }
 
-    .about {
-      background: rgba(23, 23, 23, 0.85);
+    .about,.history {
+      background: rgba(23,23,23,.85);
       border-top: 1px solid #262626;
       border-bottom: 1px solid #262626;
     }
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
       gap: 15px;
       margin-top: 28px;
     }
@@ -194,7 +186,6 @@
       font-size: 20px;
     }
 
-    /* Kotak Daftar Anggota MRM */
     .members-box {
       background: #161616;
       border: 1px solid #333;
@@ -213,10 +204,10 @@
     }
 
     .members-list {
-      list-style-type: decimal;
+      list-style: decimal;
       margin-left: 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
       gap: 10px;
     }
 
@@ -228,7 +219,7 @@
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
       gap: 18px;
     }
 
@@ -253,10 +244,6 @@
       font-size: 13px;
     }
 
-    .history {
-      background: rgba(23, 23, 23, 0.85);
-    }
-
     .history-box {
       border-left: 3px solid #d71920;
       padding: 5px 0 5px 20px;
@@ -267,9 +254,12 @@
       margin-bottom: 8px;
     }
 
-    /* Kotak Kontak & Gmap */
+    .history-box p {
+      margin-bottom: 12px;
+    }
+
     .contact-box {
-      background: linear-gradient(135deg, #241010, #161616);
+      background: linear-gradient(135deg,#241010,#161616);
       border: 1px solid #d71920;
       border-radius: 10px;
       padding: 25px;
@@ -279,15 +269,14 @@
     .contact-box small {
       color: #f5b800;
       font-weight: bold;
-      letter-spacing: 1px;
       display: block;
       margin-bottom: 6px;
     }
 
     .contact-number {
-      font-size: clamp(24px, 5vw, 34px);
+      font-size: clamp(24px,5vw,34px);
       font-weight: bold;
-      color: #ffffff;
+      color: white;
       text-decoration: none;
       display: inline-block;
       margin: 6px 0;
@@ -297,22 +286,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
       padding: 14px;
       margin-top: 12px;
       background: #252525;
       border: 1px solid #444;
-      color: #fff;
+      color: white;
       border-radius: 8px;
       text-decoration: none;
       font-weight: bold;
-      transition: 0.2s;
     }
 
     .map-btn:hover {
       background: #d71920;
-      border-color: #d71920;
     }
 
     .rules-card {
@@ -324,7 +310,6 @@
     }
 
     .rules-card h3 {
-      font-size: 17px;
       color: #f5b800;
       margin-bottom: 10px;
     }
@@ -335,14 +320,9 @@
       font-size: 14px;
     }
 
-    .rules-card li {
-      margin-bottom: 6px;
-    }
-
-    /* Grid Layanan Darurat Warna Khas Instansi */
     .emergency-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
       gap: 16px;
       margin-bottom: 30px;
     }
@@ -358,19 +338,18 @@
 
     .agency-card small {
       font-weight: bold;
-      letter-spacing: 0.8px;
       display: block;
       margin-bottom: 4px;
       font-size: 11px;
     }
 
-    .agency-card .agency-name {
+    .agency-name {
       font-size: 16px;
       font-weight: bold;
       margin-bottom: 8px;
     }
 
-    .agency-card .agency-tel {
+    .agency-tel {
       font-size: 24px;
       font-weight: bold;
       text-decoration: none;
@@ -380,47 +359,47 @@
 
     .agency-card p {
       font-size: 12px;
-      opacity: 0.85;
+      opacity: .85;
     }
 
     .card-damkar {
-      background: linear-gradient(135deg, #3b0d0e, #1c0b0b);
+      background: linear-gradient(135deg,#3b0d0e,#1c0b0b);
       border-color: #e62229;
       border-left: 5px solid #e62229;
-      color: #fff;
+      color: white;
     }
     .card-damkar small { color: #ff6b70; }
-    .card-damkar .agency-tel { color: #ffffff; }
+    .card-damkar .agency-tel { color: white; }
 
     .card-ambulans {
-      background: linear-gradient(135deg, #0d2e1b, #0b1a12);
+      background: linear-gradient(135deg,#0d2e1b,#0b1a12);
       border-color: #1db954;
       border-left: 5px solid #1db954;
-      color: #fff;
+      color: white;
     }
     .card-ambulans small { color: #5ce68a; }
-    .card-ambulans .agency-tel { color: #ffffff; }
+    .card-ambulans .agency-tel { color: white; }
 
     .card-basarnas {
-      background: linear-gradient(135deg, #3d1d06, #17120e);
+      background: linear-gradient(135deg,#3d1d06,#17120e);
       border-color: #ff6b00;
       border-left: 5px solid #ff6b00;
-      color: #fff;
+      color: white;
     }
     .card-basarnas small { color: #ff994d; }
-    .card-basarnas .agency-tel { color: #ffffff; }
+    .card-basarnas .agency-tel { color: white; }
 
     .card-pln {
-      background: linear-gradient(135deg, #382f06, #141824);
+      background: linear-gradient(135deg,#382f06,#141824);
       border-color: #ffd000;
       border-left: 5px solid #ffd000;
-      color: #fff;
+      color: white;
     }
     .card-pln small { color: #ffe047; }
     .card-pln .agency-tel { color: #ffd000; }
 
     .card-polresta {
-      background: linear-gradient(135deg, #2d3033, #191a1c);
+      background: linear-gradient(135deg,#2d3033,#191a1c);
       border-color: #c9a227;
       border-left: 5px solid #d4af37;
       color: #f0f0f0;
@@ -429,13 +408,13 @@
     .card-polresta .agency-tel { color: #ffd700; }
 
     .card-pmi {
-      background: linear-gradient(135deg, #301215, #1c1819);
+      background: linear-gradient(135deg,#301215,#1c1819);
       border-color: #d71920;
-      border-left: 5px solid #ffffff;
-      color: #fff;
+      border-left: 5px solid white;
+      color: white;
     }
     .card-pmi small { color: #ff7a7f; }
-    .card-pmi .agency-tel { color: #ffffff; }
+    .card-pmi .agency-tel { color: white; }
 
     .social-links {
       display: flex;
@@ -453,10 +432,9 @@
       text-decoration: none;
       font-weight: bold;
       font-size: 14px;
-      color: #ffffff;
+      color: white;
       border: 1px solid #444;
       background: #202020;
-      transition: 0.2s;
     }
 
     .social-btn:hover {
@@ -464,29 +442,35 @@
       background: #d71920;
     }
 
-    /* Tombol Melayang Backsound Musik */
+    /* MUSIC PLAYER */
+
     .music-player {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 999;
-      background: #1b1b1b;
-      border: 1px solid #d71920;
+      background: #d71920;
+      border: 1px solid #ff5e63;
       border-radius: 50px;
-      padding: 10px 18px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 4px 15px rgba(0,0,0,.7);
       cursor: pointer;
-      color: #fff;
+      color: white;
       font-size: 13px;
       font-weight: bold;
-      transition: 0.2s;
     }
 
     .music-player:hover {
-      background: #d71920;
+      background: #a90f15;
+    }
+
+    #musicStatus {
+      color: #aaa;
+      font-size: 12px;
+      margin-top: 8px;
     }
 
     footer {
@@ -501,7 +485,7 @@
       color: #eee;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width:600px) {
       .hero {
         min-height: 350px;
         padding: 65px 7%;
@@ -518,7 +502,7 @@
       .music-player {
         bottom: 15px;
         right: 15px;
-        padding: 9px 14px;
+        padding: 10px 15px;
         font-size: 12px;
       }
     }
@@ -527,274 +511,339 @@
 
 <body>
 
-  <div class="hazard-stripe"></div>
+<div class="hazard-stripe"></div>
 
-  <header>
-    <div class="brand">
-      <img src="IMG-20261203-WA0142.jpg" alt="Logo Mitra Redam Margo">
-      <div>
-        <h2>MRM ARCHIVE</h2>
-        <p>DIGITAL DOCUMENTATION</p>
-      </div>
+<header>
+  <div class="brand">
+    <img src="./IMG-20261203-WA0142.jpg" alt="Logo Mitra Redam Margo">
+    <div>
+      <h2>MRM ARCHIVE</h2>
+      <p>DIGITAL DOCUMENTATION</p>
     </div>
-    <a href="#kontak" class="emergency-badge">LAYANAN DARURAT</a>
-  </header>
+  </div>
+  <a href="#kontak" class="emergency-badge">LAYANAN DARURAT</a>
+</header>
 
-  <nav>
-    <a href="#tentang">Tentang</a>
-    <a href="#kegiatan">Kegiatan</a>
-    <a href="#armada">Armada</a>
-    <a href="#sejarah">Sejarah</a>
-    <a href="#kontak">Layanan & Medsos</a>
-  </nav>
+<nav>
+  <a href="#tentang">Tentang</a>
+  <a href="#kegiatan">Kegiatan</a>
+  <a href="#armada">Armada</a>
+  <a href="#sejarah">Sejarah</a>
+  <a href="#kontak">Layanan & Medsos</a>
+</nav>
 
-  <div class="hero">
-    <div class="tag">FIRE & RESCUE DOCUMENTATION</div>
-    <h1>MITRA REDAM <span>MARGO</span></h1>
-    <p>
-      Arsip digital yang mendokumentasikan perjalanan,
-      kegiatan, dan identitas Mitra Redam Margo.
-    </p>
+<div class="hero">
+  <div class="tag">FIRE & RESCUE DOCUMENTATION</div>
+  <h1>MITRA REDAM <span>MARGO</span></h1>
+  <p>
+    Arsip digital yang mendokumentasikan perjalanan,
+    kegiatan, dan identitas Mitra Redam Margo.
+  </p>
+</div>
+
+<section class="about" id="tentang">
+  <h2 class="section-title">TENTANG MRM</h2>
+  <p class="section-desc">
+    Mitra Redam Margo merupakan kelompok pemadam kebakaran swasta.
+    Arsip ini dibuat sebagai dokumentasi pribadi mengenai organisasi
+    dan kegiatan yang telah dilakukan.
+  </p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <small>TANGGAL BERDIRI</small>
+      <h3>24 November 2024</h3>
+    </div>
+    <div class="info-card">
+      <small>JENIS ORGANISASI</small>
+      <h3>Pemadam Swasta</h3>
+    </div>
+    <div class="info-card">
+      <small>PIMPINAN</small>
+      <h3>Yugo (Man Yugo)</h3>
+    </div>
   </div>
 
-  <section class="about" id="tentang">
-    <h2 class="section-title">TENTANG MRM</h2>
-    <p class="section-desc">
-      Mitra Redam Margo merupakan kelompok pemadam kebakaran swasta.
-      Arsip ini dibuat sebagai dokumentasi pribadi mengenai organisasi
-      dan kegiatan yang telah dilakukan.
+  <div class="members-box">
+    <small>DAFTAR ANGGOTA MITRA REDAM MARGO</small>
+    <ul class="members-list">
+      <li><span style="color:#d4af37">Yugo</span></li>
+      <li><span style="color:#ff8c00">Apri</span></li>
+      <li><span style="color:#556b2f">Indra</span></li>
+      <li><span style="color:#b19cd9">Fajar</span></li>
+      <li><span style="color:#c71585">Rizky</span></li>
+      <li><span style="color:#1e90ff">Agis</span></li>
+      <li><span style="color:#f5f5f5">Evos</span></li>
+      <li><span style="color:#ffcc00">Dharren</span></li>
+      <li><span style="color:#8b5a2b">Rizky Yt</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kegiatan">
+  <h2 class="section-title">DOKUMENTASI KEGIATAN</h2>
+  <p class="section-desc">
+    Beberapa dokumentasi kegiatan Mitra Redam Margo.
+  </p>
+
+  <div class="gallery">
+    <div class="gallery-card">
+      <img src="./IMG-20261203-WA0144.jpg" alt="Dokumentasi kegiatan MRM">
+      <p>Dokumentasi kegiatan MRM</p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="./foto-pemadaman.jpg" alt="Dokumentasi pemadaman">
+      <p>Aksi pemadaman api di lokasi kejadian</p>
+    </div>
+
+    <div class="gallery-card">
+      <img src="./foto-anggota.jpg" alt="Anggota MRM">
+      <p>Kebersamaan anggota MRM di lapangan</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="armada">
+  <h2 class="section-title">ARMADA & UNIT</h2>
+  <p class="section-desc">
+    Informasi jumlah dan dokumentasi armada operasional MRM.
+  </p>
+
+  <div class="info-grid" style="margin-bottom:24px">
+    <div class="info-card">
+      <small>JUMLAH UNIT POMPA</small>
+      <h3>06 UNIT</h3>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <div class="gallery-card">
+      <img src="./foto-armada.jpg" alt="Armada MRM">
+      <p>Unit kendaraan operasional Mitra Redam Margo</p>
+    </div>
+  </div>
+</section>
+
+<section class="history" id="sejarah">
+  <h2 class="section-title">SEJARAH MRM</h2>
+
+  <div class="history-box">
+    <h3>24 November 2024</h3>
+
+    <p>
+      Mitra Redam Margo adalah badan pemadam swasta yang didirikan
+      pada tanggal 24 November 2024. Hingga saat ini, Mitra Redam
+      Margo telah berhasil memadamkan kurang lebih ratusan rumah warga.
     </p>
 
-    <div class="info-grid">
-      <div class="info-card">
-        <small>TANGGAL BERDIRI</small>
-        <h3>24 November 2024</h3>
-      </div>
-
-      <div class="info-card">
-        <small>JENIS ORGANISASI</small>
-        <h3>Pemadam Swasta</h3>
-      </div>
-
-      <div class="info-card">
-        <small>PIMPINAN</small>
-        <h3>Yugo (Man Yugo)</h3>
-      </div>
-    </div>
-
-    <!-- Kotak Daftar Anggota MRM dengan Warna Huruf Khas -->
-    <div class="members-box">
-      <small>DAFTAR ANGGOTA MITRA REDAM MARGO</small>
-      <ul class="members-list">
-        <li><span style="color: #d4af37;">Yugo</span></li>
-        <li><span style="color: #ff8c00;">Apri</span></li>
-        <li><span style="color: #556b2f;">Indra</span></li>
-        <li><span style="color: #b19cd9;">Fajar</span></li>
-        <li><span style="color: #c71585;">Rizky</span></li>
-        <li><span style="color: #1e90ff;">Agis</span></li>
-        <li><span style="color: #f5f5f5;">Evos</span></li>
-        <li><span style="color: #ffcc00;">Dharren</span></li>
-        <li><span style="color: #8b5a2b;">Rizky Yt</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="kegiatan">
-    <h2 class="section-title">DOKUMENTASI KEGIATAN</h2>
-    <p class="section-desc">
-      Beberapa dokumentasi kegiatan Mitra Redam Margo.
+    <p>
+      Pada awal perjalanannya, Mitra Redam Margo bermula dari
+      sekelompok relawan yang hanya memanfaatkan motor anggota
+      sebagai unit operasional, sampai akhirnya mendapatkan bantuan
+      berupa mobil pikap yang langsung diubah menjadi unit utama.
     </p>
 
-    <div class="gallery">
-      <div class="gallery-card">
-        <img
-          src="IMG-20261203-WA0144.jpg"
-          alt="Dokumentasi kegiatan Mitra Redam Margo">
-        <p>Dokumentasi kegiatan MRM</p>
-      </div>
+    <p>
+      Mitra Redam Margo juga dahulu memanfaatkan donasi dari warga
+      untuk membeli berbagai peralatan dan mesin pompa, hingga
+      akhirnya mereka mampu membeli mesin sendiri secara mandiri.
+    </p>
+  </div>
+</section>
 
-      <div class="gallery-card">
-        <img
-          src="foto-pemadaman.jpg"
-          alt="Proses pemadaman kebakaran oleh anggota MRM">
-        <p>Aksi pemadaman api di lokasi kejadian</p>
-      </div>
+<section id="kontak">
+  <h2 class="section-title">LAYANAN DARURAT & LOKASI</h2>
+  <p class="section-desc">
+    Hubungi posko kami untuk pelaporan darurat, cek lokasi posko
+    di peta, serta simpan daftar nomor instansi penting di Pontianak.
+  </p>
 
-      <div class="gallery-card">
-        <img
-          src="foto-anggota.jpg"
-          alt="Foto bersama anggota Mitra Redam Margo setelah bertugas">
-        <p>Kebersamaan anggota MRM di lapangan</p>
-      </div>
-    </div>
-  </section>
+  <div class="contact-box">
+    <small>NOMOR LAYANAN POSKO MRM</small>
+    <a href="tel:+6285750151774" class="contact-number">
+      0857-5015-1774
+    </a>
 
-  <section class="about" id="armada">
-    <h2 class="section-title">ARMADA & UNIT</h2>
-    <p class="section-desc">
-      Informasi jumlah dan dokumentasi armada operasional Mitra Redam Margo.
+    <p style="color:#bbb;font-size:13px">
+      Ketuk nomor di atas untuk melakukan panggilan ke Posko MRM.
     </p>
 
-    <div class="info-grid" style="margin-bottom: 24px;">
-      <div class="info-card">
-        <small>JUMLAH UNIT POMPA</small>
-        <h3>06 UNIT</h3>
+    <a href="https://maps.app.goo.gl/DB8NJrhhCXkgA5KB7?g_st=ac"
+       target="_blank" class="map-btn">
+      📍 Buka Lokasi Posko MRM di Google Maps
+    </a>
+  </div>
+
+  <div class="rules-card">
+    <h3>ATURAN SAAT MELAPORKAN KEBAKARAN:</h3>
+    <ol>
+      <li>Wajib melampirkan bukti foto atau video kondisi kejadian.</li>
+      <li>Memberikan informasi alamat lokasi yang jelas dan lengkap.</li>
+    </ol>
+  </div>
+
+  <h3 style="font-size:16px;color:#ddd;margin-bottom:14px">
+    NOMOR DARURAT INSTANSI (PONTIANAK):
+  </h3>
+
+  <div class="emergency-grid">
+
+    <div class="agency-card card-damkar">
+      <div>
+        <small>FIRE & RESCUE</small>
+        <div class="agency-name">Pemadam Kebakaran</div>
+      </div>
+      <div>
+        <a href="tel:113" class="agency-tel">113</a>
+        <p>Layanan darurat pemadaman kebakaran.</p>
       </div>
     </div>
 
-    <div class="gallery">
-      <div class="gallery-card">
-        <img
-          src="foto-armada.jpg"
-          alt="Armada mobil operasional Mitra Redam Margo">
-        <p>Unit kendaraan operasional Mitra Redam Margo</p>
+    <div class="agency-card card-ambulans">
+      <div>
+        <small>GAWAT DARURAT MEDIS</small>
+        <div class="agency-name">Ambulans / PSC 119</div>
+      </div>
+      <div>
+        <a href="tel:119" class="agency-tel">119</a>
+        <p>Layanan ambulans & darurat kesehatan.</p>
       </div>
     </div>
-  </section>
 
-  <section class="history" id="sejarah">
-    <h2 class="section-title">SEJARAH MRM</h2>
-    <div class="history-box">
-      <h3>24 November 2024</h3>
-      <p style="margin-bottom: 12px;">
-        Mitra Redam Margo adalah badan pemadam swasta yang didirikan pada tanggal 24 November 2024. 
-        Hingga saat ini, Mitra Redam Margo telah berhasil memadamkan kurang lebih ratusan rumah warga.
-      </p>
-      <p style="margin-bottom: 12px;">
-        Pada awal perjalanannya, Mitra Redam Margo bermula dari sekelompok relawan yang hanya memanfaatkan motor anggota sebagai unit operasional, sampai akhirnya mendapatkan bantuan berupa mobil pikap yang langsung diubah menjadi unit utama.
-      </p>
-      <p>
-        Mitra Redam Margo juga dahulu memanfaatkan donasi dari warga untuk membeli berbagai peralatan dan mesin pompa, hingga akhirnya mereka mampu membeli mesin sendiri secara mandiri.
-      </p>
-    </div>
-  </section>
-
-  <section id="kontak">
-    <h2 class="section-title">LAYANAN DARURAT & LOKASI</h2>
-    <p class="section-desc">
-      Hubungi posko kami untuk pelaporan darurat, cek lokasi posko di peta, serta simpan daftar nomor instansi penting di Pontianak.
-    </p>
-
-    <div class="contact-box">
-      <small>NOMOR LAYANAN POSKO MRM</small>
-      <a href="tel:+6285750151774" class="contact-number">0857-5015-1774</a>
-      <p style="color: #bbb; font-size: 13px; margin-bottom: 12px;">Ketuk nomor di atas untuk melakukan panggilan darurat langsung ke Posko MRM.</p>
-      
-      <!-- Tombol Google Maps Posko MRM -->
-      <a href="https://maps.app.goo.gl/DB8NJrhhCXkgA5KB7?g_st=ac" target="_blank" class="map-btn">
-        📍 Buka Lokasi Posko MRM di Google Maps
-      </a>
+    <div class="agency-card card-basarnas">
+      <div>
+        <small>PENCARIAN & PERTOLONGAN</small>
+        <div class="agency-name">Basarnas Pontianak</div>
+      </div>
+      <div>
+        <a href="tel:115" class="agency-tel">115</a>
+        <p>Evakuasi & pertolongan darurat SAR.</p>
+      </div>
     </div>
 
-    <div class="rules-card">
-      <h3>ATURAN SAAT MELAPORKAN KEBAKARAN:</h3>
-      <ol>
-        <li>Wajib melampirkan bukti foto atau video kondisi kejadian.</li>
-        <li>Memberikan informasi alamat lokasi yang jelas dan lengkap.</li>
-      </ol>
+    <div class="agency-card card-pln">
+      <div>
+        <small>KELISTRIKAN & GANGGUAN</small>
+        <div class="agency-name">PLN Pontianak</div>
+      </div>
+      <div>
+        <a href="tel:123" class="agency-tel">123</a>
+        <p>Atau 0561-734120 (Pemutusan/gangguan listrik).</p>
+      </div>
     </div>
 
-    <h3 style="font-size: 16px; color: #ddd; margin-bottom: 14px;">NOMOR DARURAT INSTANSI (PONTIANAK):</h3>
-    <div class="emergency-grid">
-      
-      <!-- Pemadam Kebakaran (Merah) -->
-      <div class="agency-card card-damkar">
-        <div>
-          <small>FIRE & RESCUE</small>
-          <div class="agency-name">Pemadam Kebakaran</div>
-        </div>
-        <div>
-          <a href="tel:113" class="agency-tel">113</a>
-          <p>Layanan darurat pemadaman kebakaran.</p>
-        </div>
+    <div class="agency-card card-polresta">
+      <div>
+        <small>KEAMANAN & KEPOLISIAN</small>
+        <div class="agency-name">Polresta Pontianak</div>
       </div>
-
-      <!-- Ambulans & Gawat Darurat (Hijau) -->
-      <div class="agency-card card-ambulans">
-        <div>
-          <small>GAWAT DARURAT MEDIS</small>
-          <div class="agency-name">Ambulans / PSC 119</div>
-        </div>
-        <div>
-          <a href="tel:119" class="agency-tel">119</a>
-          <p>Layanan ambulans & darurat kesehatan.</p>
-        </div>
+      <div>
+        <a href="tel:110" class="agency-tel">110</a>
+        <p>Atau 0561-734900 (Panggilan darurat polisi).</p>
       </div>
-
-      <!-- Basarnas (Oranye & Hitam) -->
-      <div class="agency-card card-basarnas">
-        <div>
-          <small>PENCARIAN & PERTOLONGAN</small>
-          <div class="agency-name">Basarnas Pontianak</div>
-        </div>
-        <div>
-          <a href="tel:115" class="agency-tel">115</a>
-          <p>Evakuasi & pertolongan darurat SAR.</p>
-        </div>
-      </div>
-
-      <!-- PLN (Kuning & Biru/Hitam) -->
-      <div class="agency-card card-pln">
-        <div>
-          <small>KELISTRIKAN & GANGGUAN</small>
-          <div class="agency-name">PLN Pontianak</div>
-        </div>
-        <div>
-          <a href="tel:123" class="agency-tel">123</a>
-          <p>Atau 0561-734120 (Pemutusan/gangguan listrik).</p>
-        </div>
-      </div>
-
-      <!-- Polresta Pontianak (Abu-abu & Kuning Emas) -->
-      <div class="agency-card card-polresta">
-        <div>
-          <small>KEAMANAN & KEPOLISIAN</small>
-          <div class="agency-name">Polresta Pontianak</div>
-        </div>
-        <div>
-          <a href="tel:110" class="agency-tel">110</a>
-          <p>Atau 0561-734900 (Panggilan darurat polisi).</p>
-        </div>
-      </div>
-
-      <!-- PMI Kalbar (Merah & Putih) -->
-      <div class="agency-card card-pmi">
-        <div>
-          <small>KEMANUSIAAN & DONOR DARAH</small>
-          <div class="agency-name">PMI Kalbar (Pontianak)</div>
-        </div>
-        <div>
-          <a href="tel:0561734369" class="agency-tel">0561-734369</a>
-          <p>Layanan darurat & UDD PMI Kalimantan Barat.</p>
-        </div>
-      </div>
-
     </div>
 
-    <h3 style="font-size: 16px; color: #ddd; margin-bottom: 10px;">AKUN RESMI MITRA REDAM MARGO:</h3>
-    <div class="social-links">
-      <a href="https://www.tiktok.com/@mitraredammargo?_r=1&_t=ZS-9BwfwYVUB8v" target="_blank" class="social-btn">
-        TikTok MRM
-      </a>
-      <a href="https://www.instagram.com/mitra_redam_margo?lqvp=MWR2a2Nxd2VidnB3cg==" target="_blank" class="social-btn">
-        Instagram MRM
-      </a>
-      <a href="https://www.youtube.com/@mitraredammargo?si=jTUmWvqukKdcyFMd" target="_blank" class="social-btn">
-        YouTube MRM
-      </a>
+    <div class="agency-card card-pmi">
+      <div>
+        <small>KEMANUSIAAN & DONOR DARAH</small>
+        <div class="agency-name">PMI Kalbar (Pontianak)</div>
+      </div>
+      <div>
+        <a href="tel:0561734369" class="agency-tel">0561-734369</a>
+        <p>Layanan darurat & UDD PMI Kalimantan Barat.</p>
+      </div>
     </div>
-  </section>
 
-  <!-- Elemen Audio & Tombol Kontrol Backsound -->
-  <audio id="bgMusic" loop>
-    <source src="backsound.mp3" type="audio/mpeg">
-  </audio>
+  </div>
 
-  <button class="music-player" id="musicBtn" onclick="toggleMusic()">
-    🎵 Pesawat Tempurku (Play)
-  </button>
+  <h3 style="font-size:16px;color:#ddd;margin-bottom:10px">
+    AKUN RESMI MITRA REDAM MARGO:
+  </h3>
 
-  <div class="hazard-stripe"></div>
+  <div class="social-links">
+    <a href="https://www.tiktok.com/@mitraredammargo?_r=1&_t=ZS-9BwfwYVUB8v"
+       target="_blank" class="social-btn">
+      TikTok MRM
+    </a>
 
-  <footer>
-    <strong>MRM DIGIT
+    <a href="https://www.instagram.com/mitra_redam_margo?lqvp=MWR2a2Nxd2VidnB3cg=="
+       target="_blank" class="social-btn">
+      Instagram MRM
+    </a>
+
+    <a href="https://www.youtube.com/@mitraredammargo?si=jTUmWvqukKdcyFMd"
+       target="_blank" class="social-btn">
+      YouTube MRM
+    </a>
+  </div>
+
+</section>
+
+<!-- AUDIO PESAWAT TEMPURKU -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="./backsound.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-player" id="musicBtn" type="button">
+  🎵 Pesawat Tempurku (Play)
+</button>
+
+<p id="musicStatus" style="display:none"></p>
+
+<script>
+  const bgMusic = document.getElementById("bgMusic");
+  const musicBtn = document.getElementById("musicBtn");
+  const musicStatus = document.getElementById("musicStatus");
+
+  musicBtn.addEventListener("click", async function() {
+
+    if (bgMusic.paused) {
+      try {
+        await bgMusic.play();
+
+        musicBtn.textContent =
+          "🎵 Pesawat Tempurku (Pause)";
+
+        musicStatus.textContent = "Musik sedang diputar";
+
+      } catch (error) {
+
+        musicStatus.style.display = "block";
+        musicStatus.textContent =
+          "Musik gagal diputar. Periksa file backsound.mp3.";
+
+        console.error("Audio error:", error);
+      }
+
+    } else {
+
+      bgMusic.pause();
+
+      musicBtn.textContent =
+        "🎵 Pesawat Tempurku (Play)";
+
+      musicStatus.textContent = "Musik dijeda";
+    }
+  });
+
+  bgMusic.addEventListener("ended", function() {
+    musicBtn.textContent =
+      "🎵 Pesawat Tempurku (Play)";
+  });
+
+  bgMusic.addEventListener("error", function() {
+    console.error("File backsound.mp3 tidak ditemukan atau gagal dimuat.");
+  });
+</script>
+
+<div class="hazard-stripe"></div>
+
+<footer>
+  <strong>MRM DIGITAL ARCHIVE</strong>
+  <p>Dokumentasi Mitra Redam Margo</p>
+  <p>© 2026 MRM Digital Archive. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
