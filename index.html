@@ -282,3 +282,97 @@
         opacity: Math.random() * .5 + .2
       }));
     }
+
+function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(215, 25, 32, 0.75)";
+      for (let p of particles) {
+        p.y -= p.speed;
+        if (p.y < 0) {
+          p.y = height;
+          p.x = Math.random() * width;
+        }
+        ctx.globalAlpha = p.opacity;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      animationId = requestAnimationFrame(animateParticles);
+    }
+
+    if (!reduceMotion) {
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      animateParticles();
+    }
+  }
+
+  // 3. Kontrol Pemutar Musik (Backsound Iwan Fals)
+  const audio = document.getElementById("bgMusic");
+  const button = document.getElementById("musicBtn");
+  const status = document.getElementById("musicStatus");
+
+  function showStatus(message) {
+    status.textContent = message;
+    status.style.display = "block";
+  }
+
+  function showPlayButton() {
+    button.textContent = "🎵 Pesawat Tempurku (Play)";
+    button.setAttribute("aria-label", "Putar musik");
+  }
+
+  function showPauseButton() {
+    button.textContent = "🎵 Pesawat Tempurku (Pause)";
+    button.setAttribute("aria-label", "Jeda musik");
+  }
+
+  if (audio && button) {
+    audio.volume = 1;
+    audio.muted = false;
+
+    button.addEventListener("click", async () => {
+      if (!audio.paused) {
+        audio.pause();
+        return;
+      }
+
+      try {
+        showStatus("Memuat musik...");
+        if (audio.networkState === HTMLMediaElement.NETWORK_EMPTY) {
+          audio.load();
+        }
+        audio.muted = false;
+        audio.volume = 1;
+        await audio.play();
+        showPauseButton();
+        showStatus("Musik sedang diputar 🎵");
+      } catch (error) {
+        showPlayButton();
+        showStatus("Gagal memutar: " + error.name + ". Coba muat ulang halaman dan periksa volume media HP.");
+        console.error("Audio playback error:", error);
+      }
+    });
+
+    audio.addEventListener("play", showPauseButton);
+    audio.addEventListener("pause", showPlayButton);
+    audio.addEventListener("playing", () => showStatus("Musik sedang diputar 🎵"));
+    audio.addEventListener("waiting", () => showStatus("Audio sedang dimuat..."));
+    audio.addEventListener("ended", showPlayButton);
+    audio.addEventListener("error", () => {
+      const code = audio.error ? audio.error.code : "tidak diketahui";
+      showStatus("File audio gagal dimuat (kode " + code + "). Pastikan nama file tepat: backsound.mp3");
+      console.error("Audio element error:", audio.error);
+    });
+  }
+})();
+</script>
+
+<div class="hazard-stripe"></div>
+<footer>
+  <strong>MRM DIGITAL ARCHIVE</strong>
+  <p>Dokumentasi Mitra Redam Margo</p>
+  <p>© 2026 MRM Digital Archive. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
